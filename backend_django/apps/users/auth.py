@@ -117,7 +117,7 @@ def rotate_refresh_token(raw_refresh_token: str) -> Optional[tuple[AppUser, dict
     jti = str(decoded["jti"])
     with transaction.atomic():
         token_record = (
-            RefreshToken.objects.select_for_update()
+            RefreshToken.objects.select_for_update(of=("self",))
             .select_related("user__driver_profile")
             .filter(jti=jti)
             .first()

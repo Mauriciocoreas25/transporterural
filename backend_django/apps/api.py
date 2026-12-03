@@ -894,7 +894,9 @@ def cancel_ride(request, ride_id: int, payload: RideCancelIn):
 def complete_ride(request, ride_id: int, payload: RideCompleteIn):
     with transaction.atomic():
         ride = get_object_or_404(
-            Ride.objects.select_for_update().select_related("municipality", "driver"),
+            Ride.objects.select_for_update(of=("self",)).select_related(
+                "municipality", "driver"
+            ),
             id=ride_id,
         )
         if ride.driver_id != request.auth.id:
