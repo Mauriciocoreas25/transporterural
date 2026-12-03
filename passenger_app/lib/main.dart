@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/api_client.dart';
+import 'core/brand_theme.dart';
 import 'features/auth/phone_login_screen.dart';
 import 'features/booking/home_ride_screen.dart';
 
@@ -23,13 +24,9 @@ class PassengerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Transporte Rural - Pasajeros',
+      title: BrandColors.brandName,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: const Color(0xFF10B981),
-        scaffoldBackgroundColor: const Color(0xFFF8FAFC),
-      ),
+      theme: BrandTheme.build(),
       home: const SplashRouter(),
     );
   }
@@ -119,6 +116,35 @@ class _SplashRouterState extends State<SplashRouter> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    return Scaffold(
+      backgroundColor: BrandColors.pureWhite,
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Image.asset(
+                BrandColors.logoAsset,
+                width: 170,
+                height: 170,
+                fit: BoxFit.contain,
+              ),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              BrandColors.slogan,
+              style: TextStyle(
+                color: BrandColors.leafGreen,
+                fontWeight: FontWeight.w700,
+                fontSize: 15,
+              ),
+            ),
+            const SizedBox(height: 20),
+            const CircularProgressIndicator(color: BrandColors.matteBlack),
+          ],
+        ),
+      ),
+    );
   }
 }

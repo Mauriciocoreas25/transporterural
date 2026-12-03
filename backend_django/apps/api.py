@@ -21,9 +21,9 @@ from apps.users.supabase_auth import SupabaseTokenAuth, SupabaseUserAuth
 logger = logging.getLogger(__name__)
 
 api = NinjaAPI(
-    title="API Red de Transporte Rural",
+    title="API BananaGo",
     version="2.0.0",
-    description="API oficial autenticada con Supabase Auth (JWT), contabilidad de billeteras, matchmaking rural y Offline Sync idempotente",
+    description="BananaGo — Barato, rápido y sin vueltas. API autenticada con Supabase Auth (JWT), GPS libre y contabilidad de billeteras.",
 )
 
 supabase_token_auth = SupabaseTokenAuth()

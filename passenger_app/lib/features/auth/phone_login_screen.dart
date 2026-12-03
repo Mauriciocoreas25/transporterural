@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/api_client.dart';
+import '../../core/brand_theme.dart';
 import '../booking/home_ride_screen.dart';
 
 /// Pantalla de autenticación con Supabase Auth:
@@ -183,26 +184,43 @@ class _PhoneLoginScreenState extends State<PhoneLoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(
-                    Icons.directions_car_filled_rounded,
-                    size: 64,
-                    color: Color(0xFF10B981),
+                  Center(
+                    child: Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: BrandColors.pureWhite,
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(
+                          color: BrandColors.bananaYellow,
+                          width: 2.5,
+                        ),
+                      ),
+                      child: Image.asset(
+                        BrandColors.logoAsset,
+                        height: 150,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   const Text(
-                    'Red de Transporte Rural',
+                    BrandColors.slogan,
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: BrandColors.leafGreen,
+                    ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   Text(
                     _isSignUp
-                        ? 'Crea tu cuenta para pedir transporte desde tu cantón o comunidad.'
-                        : 'Inicia sesión con tu cuenta para solicitar transporte rural.',
+                        ? 'Crea tu cuenta y viaja al instante desde donde estés.'
+                        : 'Inicia sesión para pedir tu viaje en segundos.',
                     textAlign: TextAlign.center,
                     style: const TextStyle(color: Colors.black54),
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 24),
                   TextField(
                     controller: _emailCtrl,
                     keyboardType: TextInputType.emailAddress,

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/api_client.dart';
+import '../../core/brand_theme.dart';
 import '../dashboard/driver_dashboard_screen.dart';
 import 'driver_register_screen.dart';
 
@@ -186,7 +187,7 @@ class _DriverPhoneAuthScreenState extends State<DriverPhoneAuthScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Acceso de Conductores')),
+      appBar: AppBar(title: const Text('BananaGo Conductor')),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440),
@@ -195,18 +196,57 @@ class _DriverPhoneAuthScreenState extends State<DriverPhoneAuthScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Icon(
-                  Icons.local_taxi_rounded,
-                  size: 64,
-                  color: Color(0xFF0F172A),
+                Center(
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: BrandColors.pureWhite,
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(
+                        color: BrandColors.bananaYellow,
+                        width: 2.5,
+                      ),
+                    ),
+                    child: Image.asset(
+                      BrandColors.logoAsset,
+                      height: 140,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
+                Center(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: BrandColors.matteBlack,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Text(
+                      'PORTAL CONDUCTORES',
+                      style: TextStyle(
+                        color: BrandColors.bananaYellow,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                        letterSpacing: 1.0,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
                 const Text(
-                  'Portal de Conductores Rurales',
+                  BrandColors.slogan,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    color: BrandColors.leafGreen,
+                  ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
                 Text(
                   _isSignUp
                       ? 'Crea tu cuenta y luego registra tu vehículo y documentos.'
@@ -214,7 +254,7 @@ class _DriverPhoneAuthScreenState extends State<DriverPhoneAuthScreen> {
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Colors.black54),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 20),
                 TextField(
                   controller: _emailCtrl,
                   keyboardType: TextInputType.emailAddress,

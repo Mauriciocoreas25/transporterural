@@ -8,6 +8,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../core/api_client.dart';
+import '../../core/brand_theme.dart';
 import '../../core/contact_launcher.dart';
 import '../../core/geocoding_service.dart';
 import '../../core/realtime_tracking_service.dart';
@@ -750,16 +751,46 @@ class _HomeRideScreenState extends State<HomeRideScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        title: Row(
           children: [
-            Text(
-              'Hola, ${widget.fullName}',
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Container(
+                color: BrandColors.pureWhite,
+                padding: const EdgeInsets.all(2),
+                child: Image.asset(
+                  BrandColors.logoAsset,
+                  width: 34,
+                  height: 34,
+                  fit: BoxFit.contain,
+                ),
+              ),
             ),
-            Text(
-              'Zona: $_municipalityName${_isOnline ? '' : ' (Sin conexión)'}',
-              style: const TextStyle(fontSize: 12, color: Colors.black54),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Hola, ${widget.fullName}',
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: BrandColors.pureWhite,
+                    ),
+                  ),
+                  Text(
+                    '${BrandColors.brandName} • $_municipalityName${_isOnline ? '' : ' (Offline)'}',
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: BrandColors.bananaYellow,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -1175,12 +1206,10 @@ class _HomeRideScreenState extends State<HomeRideScreen> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: isSelected
-                ? const Color(0xFF10B981).withValues(alpha: 0.15)
-                : Colors.white,
+                ? BrandColors.bananaYellow.withValues(alpha: 0.30)
+                : BrandColors.pureWhite,
             border: Border.all(
-              color: isSelected
-                  ? const Color(0xFF10B981)
-                  : Colors.grey.shade300,
+              color: isSelected ? BrandColors.matteBlack : Colors.grey.shade300,
               width: 2,
             ),
             borderRadius: BorderRadius.circular(14),
@@ -1189,7 +1218,7 @@ class _HomeRideScreenState extends State<HomeRideScreen> {
             children: [
               Icon(
                 icon,
-                color: isSelected ? const Color(0xFF10B981) : Colors.black87,
+                color: isSelected ? BrandColors.matteBlack : Colors.black54,
                 size: 28,
               ),
               const SizedBox(height: 4),
@@ -1198,12 +1227,13 @@ class _HomeRideScreenState extends State<HomeRideScreen> {
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 13,
+                  color: BrandColors.matteBlack,
                 ),
               ),
               Text(
                 '\$${price.toStringAsFixed(2)}',
                 style: const TextStyle(
-                  color: Color(0xFF059669),
+                  color: BrandColors.leafGreen,
                   fontWeight: FontWeight.w800,
                 ),
               ),

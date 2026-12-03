@@ -46,7 +46,8 @@ void main() {
     await tester.pumpWidget(const DriverApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Acceso de Conductores'), findsOneWidget);
+    expect(find.text('BananaGo Conductor'), findsOneWidget);
+    expect(find.text('Barato, rápido y sin vueltas'), findsOneWidget);
     expect(find.text('Iniciar Sesión'), findsOneWidget);
     expect(find.text('Continuar con Google'), findsOneWidget);
     expect(find.byType(TextField), findsNWidgets(2));

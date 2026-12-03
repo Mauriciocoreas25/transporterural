@@ -233,3 +233,9 @@ if _HAS_WHITENOISE:
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+UNFOLD = {
+    "SITE_TITLE": "BananaGo Admin",
+    "SITE_HEADER": "BananaGo",
+    "SITE_SUBHEADER": "Barato, rápido y sin vueltas",
+}

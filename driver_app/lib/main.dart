@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/api_client.dart';
+import 'core/brand_theme.dart';
 import 'features/auth/driver_phone_auth_screen.dart';
 import 'features/auth/driver_register_screen.dart';
 import 'features/dashboard/driver_dashboard_screen.dart';
@@ -24,13 +25,9 @@ class DriverApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Transporte Rural - Conductores',
+      title: BrandColors.brandName,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: const Color(0xFF0F172A),
-        scaffoldBackgroundColor: const Color(0xFFF1F5F9),
-      ),
+      theme: BrandTheme.build(),
       home: const DriverSplashRouter(),
     );
   }
@@ -131,6 +128,35 @@ class _DriverSplashRouterState extends State<DriverSplashRouter> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    return Scaffold(
+      backgroundColor: BrandColors.pureWhite,
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Image.asset(
+                BrandColors.logoAsset,
+                width: 170,
+                height: 170,
+                fit: BoxFit.contain,
+              ),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              BrandColors.slogan,
+              style: TextStyle(
+                color: BrandColors.leafGreen,
+                fontWeight: FontWeight.w700,
+                fontSize: 15,
+              ),
+            ),
+            const SizedBox(height: 20),
+            const CircularProgressIndicator(color: BrandColors.matteBlack),
+          ],
+        ),
+      ),
+    );
   }
 }

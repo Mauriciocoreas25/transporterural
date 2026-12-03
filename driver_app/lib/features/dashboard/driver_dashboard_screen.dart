@@ -5,6 +5,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../core/api_client.dart';
+import '../../core/brand_theme.dart';
 import '../../core/contact_launcher.dart';
 import '../../core/driver_location_service.dart';
 import '../auth/driver_phone_auth_screen.dart';
@@ -458,24 +459,47 @@ class _DriverDashboardScreenState extends State<DriverDashboardScreen> {
       appBar: AppBar(
         title: GestureDetector(
           onTap: () => WalletSheet.show(context),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
             children: [
-              Text(
-                widget.fullName,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  color: BrandColors.pureWhite,
+                  padding: const EdgeInsets.all(2),
+                  child: Image.asset(
+                    BrandColors.logoAsset,
+                    width: 32,
+                    height: 32,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
-              Text(
-                'Billetera: \$${_walletBalance.toStringAsFixed(2)} (Lím. -\$${_creditLimit.toStringAsFixed(0)})',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: _walletBalance >= 0
-                      ? Colors.green
-                      : Colors.orange.shade800,
-                  fontWeight: FontWeight.bold,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.fullName,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: BrandColors.pureWhite,
+                      ),
+                    ),
+                    Text(
+                      'Billetera: \$${_walletBalance.toStringAsFixed(2)} (Lím. -\$${_creditLimit.toStringAsFixed(0)})',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: _walletBalance >= 0
+                            ? BrandColors.bananaYellow
+                            : Colors.orange.shade300,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
