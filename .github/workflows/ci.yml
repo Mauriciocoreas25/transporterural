@@ -1,0 +1,54 @@
+name: CI — Backend Django & Apps Flutter
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-django:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend_django
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Verificar migraciones pendientes
+        run: python manage.py makemigrations --check --dry-run
+      - name: Ejecutar pruebas Django
+        run: python manage.py test -v 2
+      - name: Verificar seguridad de despliegue (check --deploy)
+        env:
+          DEBUG: "False"
+          SECRET_KEY: "ci-prod-check-secret-key-0123456789abcdefghijklmnopqrstuvwxyz"
+          JWT_SECRET_KEY: "ci-prod-check-jwt-key-0123456789abcdefghijklmnopqrstuvwxyz"
+          ALLOWED_HOSTS: "api.redtransporterural.sv"
+        run: python manage.py check --deploy
+
+  flutter-apps:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [passenger_app, driver_app]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Instalar paquetes Flutter
+        run: flutter pub get
+      - name: Análisis estático (flutter analyze)
+        run: flutter analyze
+      - name: Ejecutar pruebas Flutter
+        run: flutter test

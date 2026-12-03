@@ -1,0 +1,43 @@
+services:
+  backend:
+    build:
+      context: ./backend_django
+      dockerfile: Dockerfile
+    container_name: rural_transport_api
+    restart: unless-stopped
+    env_file:
+      - .env
+    expose:
+      - "8000"
+    mem_limit: 512m
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - rural_net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: rural_transport_caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN=${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    mem_limit: 128m
+    depends_on:
+      - backend
+    networks:
+      - rural_net
+
+networks:
+  rural_net:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:
